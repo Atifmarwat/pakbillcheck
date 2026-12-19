@@ -296,11 +296,9 @@
                         <h3 class="mt-3">FESCO Bill Ready</h3>
                         <p class="text-muted">Your bill is ready to view, download & print</p>
                         <div class="mb-4">
-                            <form id="pitc-billForm" action="#" method="GET" target="_blank">
-                                <button type="submit" class="btn btn-success btn-lg px-5">
-                                    <i class="fas fa-file-invoice me-2"></i> View & Download FESCO Bill
-                                </button>
-                            </form>
+                          <a id="pitc-billLink" href="#" target="_blank" rel="noopener" class="btn btn-success btn-lg px-5">
+    <i class="fas fa-file-invoice me-2"></i> View & Download FESCO Bill
+</a>
                         </div>
                         <button id="pitc-reset-btn" class="btn btn-outline-primary">
                             <i class="fas fa-redo-alt me-2"></i> Check Another Bill
@@ -469,7 +467,7 @@
     const loadingContainer = document.getElementById('pitc-loading-container');
     const resultContainer = document.getElementById('pitc-result-container');
     const errorContainer = document.getElementById('pitc-error-container');
-    const billForm = document.getElementById('pitc-billForm');
+    const billLink = document.getElementById('pitc-billLink');
     const radioRef = document.getElementById('pitc-refRadio');
     const radioCust = document.getElementById('pitc-custRadio');
     const billOptions = document.querySelectorAll('.bill-option');
@@ -544,7 +542,7 @@
                 billUrl = 'https://bill.pitc.com.pk/custbill.aspx?custid=' + encodeURIComponent(inputVal);
             }
 
-            billForm.action = billUrl;
+            billLink.href = billUrl;
 
             loadingContainer.style.display = 'none';
             resultContainer.style.display = 'block';
