@@ -400,7 +400,7 @@
 </main>
 
 <!-- Footer -->
-<footer class="footer">
+<footer class="footer-custom">
     <div class="container">
         <div class="row">
             <div class="col-md-4 mb-4">
@@ -536,12 +536,12 @@
             clearInterval(interval);
             if (progressBar) progressBar.style.width = '100%';
 
-            // ✅ FESCO ka SAHI URL
+                      // FESCO bill URL
             let billUrl = '';
             if (type === 'refno') {
-                billUrl = 'https://bill.pitc.com.pk/gbill.aspxrefno=' + encodeURIComponent(inputVal);
+                billUrl = 'https://bill.pitc.com.pk/gbill.aspx?refno=' + encodeURIComponent(inputVal) + '&type=U';
             } else {
-                billUrl = 'https://bill.pitc.com.pk/gbill.aspxrefno=' + encodeURIComponent(inputVal);
+                billUrl = 'https://bill.pitc.com.pk/custbill.aspx?custid=' + encodeURIComponent(inputVal);
             }
 
             billForm.action = billUrl;
