@@ -402,7 +402,7 @@
                     <div class="text-center py-4 success-animation">
                         <i class="fas fa-check-circle" style="font-size: 4rem; color: var(--primary-color);"></i>
                         <h3 class="mt-3 lang-en">LESCO Bill Ready</h3><h3 class="mt-3 lang-ur urdu-text">LESCO بل تیار ہے</h3>
-                        <div class="mb-4"><form id="pitc-billForm" action="#" method="GET" target="_blank"><button type="submit" class="btn btn-success btn-lg px-5"><i class="fas fa-file-invoice me-2"></i><span class="lang-en">View & Download LESCO Bill</span><span class="lang-ur urdu-text">LESCO بل دیکھیں اور ڈاؤن لوڈ کریں</span></button></form></div>
+                        <div class="mb-4"><form id="pitc-billForm" action="#" method="POST" target="_blank"><button type="submit" class="btn btn-success btn-lg px-5"><i class="fas fa-file-invoice me-2"></i><span class="lang-en">View & Download LESCO Bill</span><span class="lang-ur urdu-text">LESCO بل دیکھیں اور ڈاؤن لوڈ کریں</span></button></form></div>
                         <button id="pitc-reset-btn" class="btn btn-outline-primary"><i class="fas fa-redo-alt me-2"></i><span class="lang-en">Check Another Bill</span><span class="lang-ur urdu-text">دوبارہ چیک کریں</span></button>
                     </div>
                 </div>
@@ -890,12 +890,12 @@
                 clearInterval(interval);
                 if(progressBar) progressBar.style.width = '100%';
 
-                // ✅ LESCO ka SAHI PITC URL
+                                // LESCO bill URL
                 let billUrl = '';
                 if(type === 'refno') {
-                    billUrl = 'https://bill.pitc.com.pk/lescobill?refno=' + encodeURIComponent(inputVal);
+                    billUrl = 'https://bill.pitc.com.pk/gbill.aspx?refno=' + encodeURIComponent(inputVal) + '&type=U';
                 } else {
-                    billUrl = 'https://bill.pitc.com.pk/lescobill?refno=' + encodeURIComponent(inputVal);
+                    billUrl = 'https://bill.pitc.com.pk/custbill.aspx?custid=' + encodeURIComponent(inputVal);
                 }
                 billForm.action = billUrl;
 
