@@ -4,360 +4,98 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <title>Gepco Online Bill Check - Gepco Duplicate Bill ( Download & Print )</title>
-    <meta name="description" content="MEPCO Online Bill Check - Enter your 14-digit reference number to view, download and print your MEPCO duplicate bill online instantly. Fast and free MEPCO bill check tool.">
+    <meta name="description" content="GEPCO Online Bill Check - Enter your 14-digit reference number to view, download and print your GEPCO duplicate bill online instantly. Fast and free GEPCO bill check tool.">
     <link rel="canonical" href="https://pakbillcheck.com/gepco-online-bill-check" />
-    <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome 6 -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary-color: #03592E;
             --primary-dark: #024d27;
-            --success-color: #28a745;
-            --success-dark: #218838;
             --error-color: #dc3545;
             --footer-bg: #024d27;
             --nav-bg: #03592E;
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background: #f0f2f5;
-            font-family: 'Inter', sans-serif;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-
-        /* Navigation Header */
-        .navbar-custom {
-            background-color: var(--nav-bg);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            padding: 0.8rem 2rem;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-        .navbar-brand {
-            font-weight: 700;
-            font-size: 1.6rem;
-            color: white !important;
-        }
-        .navbar-brand i {
-            margin-right: 8px;
-        }
-        .nav-link-custom {
-            color: white !important;
-            font-weight: 500;
-            margin: 0 0.5rem;
-            transition: all 0.2s;
-            border-radius: 8px;
-            padding: 0.5rem 1rem;
-        }
-        .nav-link-custom:hover, .nav-link-custom.active {
-            background-color: rgba(255,255,255,0.2);
-            transform: translateY(-2px);
-        }
-        .navbar-toggler {
-            border-color: rgba(255,255,255,0.5);
-        }
-        .navbar-toggler-icon-custom {
-            color: white;
-            font-size: 1.5rem;
-        }
-
-        /* Main container - page starts from top */
-        .main-content {
-            flex: 1;
-            padding: 30px 20px 40px;
-            max-width: 1400px;
-            margin: 0 auto;
-            width: 100%;
-        }
-
-        /* SEO Header Styles */
-        .seo-header {
-            text-align: center;
-            margin-bottom: 1.5rem;
-        }
-        .seo-header h1 {
-            color: var(--primary-color);
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-        .seo-header h2 {
-            color: #2c3e50;
-            font-size: 1.2rem;
-            font-weight: 500;
-            margin-bottom: 0;
-        }
-
-        /* Language toggle wrapper */
-        .lang-toggle-wrapper {
-            display: flex;
-            justify-content: flex-end;
-            margin-bottom: 1rem;
-            margin-top: 0;
-        }
-        .lang-toggle-group {
-            background: white;
-            border-radius: 50px;
-            padding: 5px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-            display: inline-flex;
-            gap: 5px;
-        }
-        .lang-toggle-btn {
-            background: transparent;
-            border: none;
-            padding: 8px 24px;
-            border-radius: 40px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: all 0.2s;
-            cursor: pointer;
-            color: #2c3e50;
-        }
-        .lang-toggle-btn.active {
-            background: var(--primary-color);
-            color: white;
-            box-shadow: 0 2px 6px rgba(3,89,46,0.3);
-        }
-        .lang-toggle-btn:not(.active):hover {
-            background: #e9ecef;
-        }
-
-        /* Services Section */
-        .services-section {
-            background: white;
-            border-radius: 1.5rem;
-            padding: 2rem;
-            margin-bottom: 2.5rem;
-            box-shadow: 0 0.25rem 1rem rgba(0,0,0,0.05);
-        }
-        .services-title {
-            color: var(--primary-color);
-            font-weight: 700;
-            border-left: 5px solid var(--primary-color);
-            padding-left: 1rem;
-            margin-bottom: 1.8rem;
-            font-size: 1.5rem;
-        }
-        .service-card {
-            background: #f8f9fa;
-            border-radius: 1rem;
-            padding: 1rem 1.2rem;
-            margin-bottom: 1rem;
-            transition: all 0.2s;
-            border-left: 4px solid var(--primary-color);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-        }
-        .service-card:hover {
-            background: #e9ecef;
-            transform: translateX(5px);
-        }
-        .service-name {
-            font-weight: 600;
-            font-size: 1.1rem;
-            color: #1e2a3a;
-        }
-        .service-badge {
-            background: var(--primary-color);
-            color: white;
-            padding: 0.25rem 0.8rem;
-            border-radius: 2rem;
-            font-size: 0.75rem;
-            font-weight: 500;
-        }
-        /* Dynamic content area */
-        .dynamic-content-area {
-            background: white;
-            border-radius: 1.5rem;
-            padding: 2rem;
-            margin-top: 1rem;
-            margin-bottom: 1rem;
-            box-shadow: 0 0.25rem 1rem rgba(0,0,0,0.05);
-            min-height: 280px;
-        }
-        .dynamic-content-area h3 {
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-        }
-
-        /* MEPCO Tool Card */
-        .tool-card {
-            background: white;
-            border-radius: 1.5rem;
-            overflow: hidden;
-            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
-            margin-bottom: 2rem;
-        }
-        .tool-header {
-            background-color: var(--primary-color);
-            color: white;
-            padding: 1rem 1.8rem;
-        }
-        .tool-header h2 {
-            margin: 0;
-            font-size: 1.3rem;
-            font-weight: 600;
-        }
-        .pitc-bill-container {
-            width: 100%;
-        }
-        .urdu-text {
-            font-family: 'Noto Nastaliq Urdu', serif;
-        }
-        .bill-option {
-            border: 1px solid #dee2e6;
-            border-radius: 0.5rem;
-            padding: 0.75rem;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .bill-option.selected {
-            border-color: var(--primary-color);
-            background-color: rgba(3, 89, 46, 0.05);
-            box-shadow: 0 0 0 2px rgba(3, 89, 46, 0.25);
-        }
-        .error-message {
-            color: var(--error-color);
-            font-size: 0.875rem;
-            display: none;
-        }
-        .success-animation {
-            animation: pulse 1s ease-in-out;
-        }
-        @keyframes pulse {
-            0% { transform: scale(0.95); opacity: 0.7; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-
-        /* Footer */
-        .footer-custom {
-            background-color: var(--footer-bg);
-            color: #f1f1f1;
-            padding: 2rem 2rem 1rem;
-            margin-top: 2rem;
-        }
-        .footer-custom a {
-            color: #ddd;
-            text-decoration: none;
-            transition: 0.2s;
-        }
-        .footer-custom a:hover {
-            color: white;
-            text-decoration: underline;
-        }
-        .footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 2rem;
-            margin-bottom: 1.5rem;
-        }
-        .copyright {
-            text-align: center;
-            font-size: 0.85rem;
-            border-top: 1px solid rgba(255,255,255,0.2);
-            padding-top: 1rem;
-        }
-
-        :target {
-            scroll-margin-top: 0;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { background: #f0f2f5; font-family: 'Inter', sans-serif; display: flex; flex-direction: column; min-height: 100vh; }
+        .navbar-custom { background-color: var(--nav-bg); box-shadow: 0 4px 12px rgba(0,0,0,0.1); padding: 0.8rem 2rem; position: sticky; top: 0; z-index: 1000; }
+        .navbar-brand { font-weight: 700; font-size: 1.6rem; color: white !important; }
+        .navbar-brand i { margin-right: 8px; }
+        .nav-link-custom { color: white !important; font-weight: 500; margin: 0 0.5rem; transition: all 0.2s; border-radius: 8px; padding: 0.5rem 1rem; }
+        .nav-link-custom:hover, .nav-link-custom.active { background-color: rgba(255,255,255,0.2); transform: translateY(-2px); }
+        .navbar-toggler { border-color: rgba(255,255,255,0.5); }
+        .navbar-toggler-icon-custom { color: white; font-size: 1.5rem; }
+        .main-content { flex: 1; padding: 30px 20px 40px; max-width: 1400px; margin: 0 auto; width: 100%; }
+        .seo-header { text-align: center; margin-bottom: 1.5rem; }
+        .seo-header h1 { color: var(--primary-color); font-size: 1.8rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .lang-toggle-wrapper { display: flex; justify-content: flex-end; margin-bottom: 1rem; }
+        .lang-toggle-group { background: white; border-radius: 50px; padding: 5px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: inline-flex; gap: 5px; }
+        .lang-toggle-btn { background: transparent; border: none; padding: 8px 24px; border-radius: 40px; font-weight: 600; font-size: 0.9rem; transition: all 0.2s; cursor: pointer; color: #2c3e50; }
+        .lang-toggle-btn.active { background: var(--primary-color); color: white; box-shadow: 0 2px 6px rgba(3,89,46,0.3); }
+        .lang-toggle-btn:not(.active):hover { background: #e9ecef; }
+        .services-section { background: white; border-radius: 1.5rem; padding: 2rem; margin-bottom: 2.5rem; box-shadow: 0 0.25rem 1rem rgba(0,0,0,0.05); }
+        .services-title { color: var(--primary-color); font-weight: 700; border-left: 5px solid var(--primary-color); padding-left: 1rem; margin-bottom: 1.8rem; font-size: 1.5rem; }
+        .service-card { background: #f8f9fa; border-radius: 1rem; padding: 1rem 1.2rem; margin-bottom: 1rem; transition: all 0.2s; border-left: 4px solid var(--primary-color); cursor: pointer; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+        .service-card:hover { background: #e9ecef; transform: translateX(5px); }
+        .service-name { font-weight: 600; font-size: 1.1rem; color: #1e2a3a; }
+        .service-badge { background: var(--primary-color); color: white; padding: 0.25rem 0.8rem; border-radius: 2rem; font-size: 0.75rem; font-weight: 500; }
+        .dynamic-content-area { background: white; border-radius: 1.5rem; padding: 2rem; margin-top: 1rem; margin-bottom: 1rem; box-shadow: 0 0.25rem 1rem rgba(0,0,0,0.05); min-height: 280px; }
+        .dynamic-content-area h2 { color: var(--primary-color); margin-top: 1.5rem; }
+        .dynamic-content-area h3 { color: var(--primary-color); margin-bottom: 1rem; margin-top: 1rem; }
+        .tool-card { background: white; border-radius: 1.5rem; overflow: hidden; box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .tool-header { background-color: var(--primary-color); color: white; padding: 1rem 1.8rem; }
+        .tool-header h2 { margin: 0; font-size: 1.3rem; font-weight: 600; }
+        .pitc-bill-container { width: 100%; }
+        .urdu-text { font-family: 'Noto Nastaliq Urdu', serif; }
+        .bill-option { border: 1px solid #dee2e6; border-radius: 0.5rem; padding: 0.75rem; cursor: pointer; transition: 0.2s; }
+        .bill-option.selected { border-color: var(--primary-color); background-color: rgba(3,89,46,0.05); box-shadow: 0 0 0 2px rgba(3,89,46,0.25); }
+        .error-message { color: var(--error-color); font-size: 0.875rem; display: none; }
+        .success-animation { animation: pulse 1s ease-in-out; }
+        @keyframes pulse { 0% { transform: scale(0.95); opacity: 0.7; } 100% { transform: scale(1); opacity: 1; } }
+        .footer-custom { background-color: var(--footer-bg); color: #f1f1f1; padding: 2rem 2rem 1rem; margin-top: 2rem; }
+        .footer-custom h5 { color: white; margin-bottom: 1.2rem; }
+        .footer-custom a { color: #ddd; text-decoration: none; transition: 0.2s; }
+        .footer-custom a:hover { color: white; text-decoration: underline; }
         @media (max-width: 768px) {
             .navbar-custom { padding: 0.6rem 1rem; }
-            .lang-toggle-wrapper { justify-content: center; margin-top: 0; }
+            .lang-toggle-wrapper { justify-content: center; }
             .lang-toggle-btn { padding: 6px 18px; font-size: 0.8rem; }
             .tool-header h2 { font-size: 1rem; }
             .services-section { padding: 1rem; }
             .seo-header h1 { font-size: 1.3rem; }
-            .seo-header h2 { font-size: 0.9rem; }
         }
     </style>
 </head>
 <body>
 
-<!-- Navigation Header -->
 <nav class="navbar navbar-expand-lg navbar-custom">
     <div class="container-fluid">
-        <a class="navbar-brand" href="https://pakbillcheck.com/">
-            <i class="fas fa-bolt"></i> Pak Bill Check
-        </a>
+        <a class="navbar-brand" href="https://pakbillcheck.com/"><i class="fas fa-bolt"></i> Pak Bill Check</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon-custom"><i class="fas fa-bars"></i></span>
         </button>
         <div class="collapse navbar-collapse" id="mainNavbar">
             <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                <li class="nav-item">
-  <a class="nav-link nav-link-custom" href="https://pakbillcheck.com/" data-page="home">Home</a>
-</li>
-
-<li class="nav-item">
-  <a class="nav-link nav-link-custom" href="https://pakbillcheck.com/Fesco-Online-Bill-Check.html">
-    FESCO Bill
-  </a>
-</li>
-
-<li class="nav-item">
-  <a class="nav-link nav-link-custom" href="https://pakbillcheck.com/Gepco-Online-Bill-Check.html">
-    GEPCO Bill
-  </a>
-</li>
-
-<li class="nav-item">
-  <a class="nav-link nav-link-custom" href="https://pakbillcheck.com/Lesco-Online-Bill-Check.html">
-    LESCO Bill
-  </a>
-</li>
-
-<li class="nav-item">
-  <a class="nav-link nav-link-custom" href="https://pakbillcheck.com/Mepco-Online-Bill-Check.html">
-    MEPCO Bill
-  </a>
-</li>
-
-<li class="nav-item">
-  <a class="nav-link nav-link-custom" href="https://pakbillcheck.com/Pesco-Online-Bill-Check.html">
-    PESCO Bill
-  </a>
-</li>
-                <li class="nav-item"><a class="nav-link active" href="https://pakbillcheck.com/blog.html">Blog</a></li>
-                <li class="nav-item"><a class="nav-link nav-link-custom" href="#" data-page="services">Services</a></li>
-                <li class="nav-item"><a class="nav-link nav-link-custom" href="#" data-page="about">About</a></li>
-                <li class="nav-item"><a class="nav-link nav-link-custom" href="#" data-page="contact">Contact</a></li>
+                <li class="nav-item"><a class="nav-link nav-link-custom" href="https://pakbillcheck.com/">Home</a></li>
+                <li class="nav-item"><a class="nav-link nav-link-custom" href="https://pakbillcheck.com/fesco-online-bill-check">FESCO Bill</a></li>
+                <li class="nav-item"><a class="nav-link nav-link-custom active" href="https://pakbillcheck.com/gepco-online-bill-check">GEPCO Bill</a></li>
+                <li class="nav-item"><a class="nav-link nav-link-custom" href="https://pakbillcheck.com/lesco-online-bill-check">LESCO Bill</a></li>
+                <li class="nav-item"><a class="nav-link nav-link-custom" href="https://pakbillcheck.com/mepco-online-bill-check">MEPCO Bill</a></li>
+                <li class="nav-item"><a class="nav-link nav-link-custom" href="https://pakbillcheck.com/pesco-online-bill-check">PESCO Bill</a></li>
+                <li class="nav-item"><a class="nav-link nav-link-custom" href="https://pakbillcheck.com/blog">Blog</a></li>
             </ul>
         </div>
     </div>
 </nav>
 
 <main class="main-content">
-    <!-- SEO Keywords Header - H1 and H2 with your keywords -->
     <div class="seo-header">
         <h1>Gepco Online Bill Check - Gepco Duplicate Bill ( Download & Print )</h1>
         <p>If you have forgotten your electricity bill or it is not available at your home, you can download it Gepco Online Bill Check from this website.</p>
     </div>
 
-    <!-- Language Toggle -->
     <div class="lang-toggle-wrapper">
         <div class="lang-toggle-group">
             <button type="button" class="lang-toggle-btn active" data-lang="en">English</button>
@@ -365,7 +103,7 @@
         </div>
     </div>
 
-    <!-- MEPCO Bill Tool Card -->
+    <!-- GEPCO Bill Tool Card -->
     <div class="tool-card">
         <div class="tool-header">
             <h2><i class="fas fa-file-invoice-dollar me-2"></i> Gepco Bill Check | Enter 14-Digit Reference Number</h2>
@@ -383,27 +121,27 @@
                                         <input class="form-check-input" type="radio" name="bill_type" id="pitc-refRadio" value="refno" checked>
                                         <label class="form-check-label fw-medium" for="pitc-refRadio">Reference No (14-Digit)</label>
                                     </div>
-                                    <p class="input-hint mt-1 mb-0 lang-en small text-muted">14-digit reference number from your MEPCO bill</p>
-                                    <p class="input-hint mt-1 mb-0 lang-ur urdu-text small">آپ کے MEPCO بل سے 14 ہندسوں کا ریفرنس نمبر</p>
+                                    <p class="mt-1 mb-0 lang-en small text-muted">14-digit reference number from your GEPCO bill</p>
+                                    <p class="mt-1 mb-0 lang-ur urdu-text small">آپ کے GEPCO بل سے 14 ہندسوں کا ریفرنس نمبر</p>
                                 </div>
                                 <div class="bill-option" data-type="custid">
                                     <div class="form-check">
                                         <input class="form-check-input" type="radio" name="bill_type" id="pitc-custRadio" value="custid">
                                         <label class="form-check-label fw-medium" for="pitc-custRadio">Customer ID</label>
                                     </div>
-                                    <p class="input-hint mt-1 mb-0 lang-en small text-muted">10-digit customer identification number</p>
-                                    <p class="input-hint mt-1 mb-0 lang-ur urdu-text small">10 ہندسوں کا کسٹمر شناختی نمبر</p>
+                                    <p class="mt-1 mb-0 lang-en small text-muted">10-digit customer identification number</p>
+                                    <p class="mt-1 mb-0 lang-ur urdu-text small">10 ہندسوں کا کسٹمر شناختی نمبر</p>
                                 </div>
                             </div>
                         </div>
                         <div class="row g-3 align-items-end mb-4">
                             <div class="col-12 col-md">
-                                <label id="pitc-input-label" class="form-label fw-semibold lang-en">Enter 14-Digit Reference Number</label>
+                                <label class="form-label fw-semibold lang-en">Enter 14-Digit Reference Number</label>
                                 <label class="form-label fw-semibold lang-ur urdu-text">14 ہندسوں کا ریفرنس نمبر درج کریں</label>
                                 <input type="text" id="pitc-reference-number" class="form-control form-control-lg" placeholder="Enter 14-digit reference number (e.g., 12345678901234)" maxlength="14" required>
                                 <div id="pitc-error-message" class="error-message mt-1"></div>
-                                <div class="input-hint mt-1 lang-en small text-muted">Please enter your 14-digit reference number from your MEPCO bill</div>
-                                <div class="input-hint mt-1 lang-ur urdu-text small">براہ کرم اپنے MEPCO بل سے 14 ہندسوں کا ریفرنس نمبر درج کریں</div>
+                                <div class="mt-1 lang-en small text-muted">Please enter your 14-digit reference number from your GEPCO bill</div>
+                                <div class="mt-1 lang-ur urdu-text small">براہ کرم اپنے GEPCO بل سے 14 ہندسوں کا ریفرنس نمبر درج کریں</div>
                             </div>
                             <div class="col-12 col-md-auto" id="pitc-ur-type-wrapper">
                                 <label for="pitc-ur-type" class="form-label fw-semibold lang-en">Area Type</label>
@@ -414,29 +152,43 @@
                                 </select>
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-primary w-100 btn-lg py-3">
+                        <button type="submit" class="btn btn-primary w-100 btn-lg py-3" style="background-color: var(--primary-color); border-color: var(--primary-color);">
                             <i class="fas fa-search me-2"></i>
-                            <span class="lang-en">Check MEPCO Bill Online</span>
-                            <span class="lang-ur urdu-text">MEPCO بل آن لائن چیک کریں</span>
+                            <span class="lang-en">Check GEPCO Bill Online</span>
+                            <span class="lang-ur urdu-text">GEPCO بل آن لائن چیک کریں</span>
                         </button>
                     </form>
                 </div>
+
                 <div id="pitc-loading-container" class="text-center py-5" style="display: none;">
                     <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>
                     <div class="progress mt-4 mx-auto" style="max-width: 300px;"><div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 0%"></div></div>
-                    <p class="mt-4 lang-en">Loading your MEPCO bill...</p><p class="mt-4 lang-ur urdu-text">آپ کا MEPCO بل لوڈ ہو رہا ہے</p>
+                    <p class="mt-4 lang-en">Loading your GEPCO bill...</p>
+                    <p class="mt-4 lang-ur urdu-text">آپ کا GEPCO بل لوڈ ہو رہا ہے</p>
                 </div>
+
                 <div id="pitc-result-container" style="display: none;">
                     <div class="text-center py-4 success-animation">
                         <i class="fas fa-check-circle" style="font-size: 4rem; color: var(--primary-color);"></i>
-                        <h3 class="mt-3 lang-en">MEPCO Bill Ready</h3><h3 class="mt-3 lang-ur urdu-text">MEPCO بل تیار ہے</h3>
-                        <div class="mb-4"><form id="pitc-billForm" action="#" method="POST" target="_blank"><button type="submit" class="btn btn-success btn-lg px-5"><i class="fas fa-file-invoice me-2"></i><span class="lang-en">View & Download MEPCO Bill</span><span class="lang-ur urdu-text">MEPCO بل دیکھیں اور ڈاؤن لوڈ کریں</span></button></form></div>
+                        <h3 class="mt-3 lang-en">GEPCO Bill Ready</h3>
+                        <h3 class="mt-3 lang-ur urdu-text">GEPCO بل تیار ہے</h3>
+                        <div class="mb-4">
+                            <form id="pitc-billForm" action="#" method="POST" target="_blank">
+                                <button type="submit" class="btn btn-success btn-lg px-5">
+                                    <i class="fas fa-file-invoice me-2"></i>
+                                    <span class="lang-en">View & Download GEPCO Bill</span>
+                                    <span class="lang-ur urdu-text">GEPCO بل دیکھیں اور ڈاؤن لوڈ کریں</span>
+                                </button>
+                            </form>
+                        </div>
                         <button id="pitc-reset-btn" class="btn btn-outline-primary"><i class="fas fa-redo-alt me-2"></i><span class="lang-en">Check Another Bill</span><span class="lang-ur urdu-text">دوبارہ چیک کریں</span></button>
                     </div>
                 </div>
+
                 <div id="pitc-error-container" style="display: none;" class="text-center py-5">
                     <i class="fas fa-exclamation-circle" style="font-size: 4rem; color: var(--error-color);"></i>
-                    <h3 class="mt-3 lang-en">Error Loading MEPCO Bill</h3><h3 class="mt-3 lang-ur urdu-text">MEPCO بل لوڈ کرنے میں خرابی</h3>
+                    <h3 class="mt-3 lang-en">Error Loading GEPCO Bill</h3>
+                    <h3 class="mt-3 lang-ur urdu-text">GEPCO بل لوڈ کرنے میں خرابی</h3>
                     <button id="pitc-retry-btn" class="btn btn-primary mt-3"><i class="fas fa-redo me-2"></i><span class="lang-en">Try Again</span><span class="lang-ur urdu-text">دوبارہ کوشش کریں</span></button>
                 </div>
             </div>
@@ -444,75 +196,45 @@
     </div>
 
     <!-- Services Section -->
-   <div class="services-section">
-    <h3 class="services-title">
-        <i class="fas fa-list-ul me-2"></i> Our Bill Checking Services
-    </h3>
-
-    <div class="row g-3" id="servicesList">
-
-        <!-- FESCO -->
-        <div class="col-md-6 col-lg-4">
-            <a href="https://pakbillcheck.com/fesco-online-bill-check" class="service-card text-decoration-none" data-service="fesco">
-                <span class="service-name">
-                    <i class="fas fa-file-alt text-success me-2"></i>
-                    FESCO Online Bill Check
-                </span>
-                <span class="service-badge">Check Now</span>
-            </a>
+    <div class="services-section">
+        <h3 class="services-title"><i class="fas fa-list-ul me-2"></i> Our Bill Checking Services</h3>
+        <div class="row g-3">
+            <div class="col-md-6 col-lg-4">
+                <a href="https://pakbillcheck.com/fesco-online-bill-check" class="service-card text-decoration-none">
+                    <span class="service-name"><i class="fas fa-file-alt text-success me-2"></i> FESCO Online Bill Check</span>
+                    <span class="service-badge">Check Now</span>
+                </a>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <a href="https://pakbillcheck.com/mepco-online-bill-check" class="service-card text-decoration-none">
+                    <span class="service-name"><i class="fas fa-file-alt text-success me-2"></i> MEPCO Online Bill</span>
+                    <span class="service-badge">Check Now</span>
+                </a>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <a href="https://pakbillcheck.com/gepco-online-bill-check" class="service-card text-decoration-none">
+                    <span class="service-name"><i class="fas fa-file-alt text-success me-2"></i> GEPCO Online Bill Check</span>
+                    <span class="service-badge">Check Now</span>
+                </a>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <a href="https://pakbillcheck.com/lesco-online-bill-check" class="service-card text-decoration-none">
+                    <span class="service-name"><i class="fas fa-file-alt text-success me-2"></i> LESCO Online Bill Check</span>
+                    <span class="service-badge">Check Now</span>
+                </a>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <a href="https://pakbillcheck.com/pesco-online-bill-check" class="service-card text-decoration-none">
+                    <span class="service-name"><i class="fas fa-file-alt text-success me-2"></i> PESCO Online Bill Check</span>
+                    <span class="service-badge">Check Now</span>
+                </a>
+            </div>
         </div>
-
-        <!-- MEPCO -->
-        <div class="col-md-6 col-lg-4">
-            <a href="https://pakbillcheck.com/mepco-online-bill-check" class="service-card text-decoration-none" data-service="mepco">
-                <span class="service-name">
-                    <i class="fas fa-file-alt text-success me-2"></i>
-                    MEPCO Online Bill
-                </span>
-                <span class="service-badge">Check Now</span>
-            </a>
-        </div>
-
-        <!-- GEPCO -->
-        <div class="col-md-6 col-lg-4">
-            <a href="https://pakbillcheck.com/gepco-online-bill-check" class="service-card text-decoration-none" data-service="gepco">
-                <span class="service-name">
-                    <i class="fas fa-file-alt text-success me-2"></i>
-                    GEPCO Online Bill Check
-                </span>
-                <span class="service-badge">Check Now</span>
-            </a>
-        </div>
-
-        <!-- LESCO -->
-        <div class="col-md-6 col-lg-4">
-            <a href="https://pakbillcheck.com/lesco-online-bill-check" class="service-card text-decoration-none" data-service="lesco">
-                <span class="service-name">
-                    <i class="fas fa-file-alt text-success me-2"></i>
-                    LESCO Online Bill Check
-                </span>
-                <span class="service-badge">Check Now</span>
-            </a>
-        </div>
-
-        <!-- PESCO -->
-        <div class="col-md-6 col-lg-4">
-            <a href="https://pakbillcheck.com/pesco-online-bill-check" class="service-card text-decoration-none" data-service="pesco">
-                <span class="service-name">
-                    <i class="fas fa-file-alt text-success me-2"></i>
-                    PESCO Online Bill Check
-                </span>
-                <span class="service-badge">Check Now</span>
-            </a>
-        </div>
-
     </div>
-</div>
 
-    <!-- Dynamic Content Area -->
+    <!-- SEO Content -->
     <div class="dynamic-content-area" id="dynamicContentArea">
-        <h3><i class="fas fa-info-circle me-2"></i> MEPCO Online Bill Check - Quick Guide</h3>
- <h2>GEPCO Online Bill Check</h2>
+<h2>GEPCO Online Bill Check</h2>
 <p>Checking your <strong>GEPCO bill</strong> online is a convenient way to access your electricity billing information without waiting for a printed copy. A <strong>GEPCO online bill check</strong> allows consumers to review important details such as the current bill amount, due date, billing month, meter readings, electricity consumption, and applicable charges.</p>
 <p>GEPCO stands for <strong>Gujranwala Electric Power Company</strong>, which provides electricity distribution services to consumers in its designated service areas. If your electricity connection is supplied by GEPCO, you can use the appropriate <a href="https://pakbillcheck.com/">online service</a> to check your <strong>GEPCO online bill</strong> and retrieve available billing information.</p>
 <p>Online bill checking is especially useful when you have not received your printed <strong>electricity bill</strong>, have misplaced it, or want to check your bill amount before the due date.</p>
@@ -741,12 +463,6 @@
 <h3>How to Check GEPCO Electricity Bill Online?</h3>
 <p>Open the relevant GEPCO online bill service, enter the required billing information, and submit the request. If your bill is available, you can review the amount, due date, meter information, and electricity consumption.</p>
 
-<h3>How to Check GEPCO Bill Online?</h3>
-<p>For a GEPCO bill online check, enter the required reference or billing information and submit the request. Make sure the details are accurate so the correct billing record can be retrieved.</p>
-
-<h3>How to Check Electricity Bill Online GEPCO?</h3>
-<p>Use the appropriate GEPCO online bill-checking service and provide the required information associated with your electricity connection. You can then review the available electricity bill information.</p>
-
 <h3>How to Check Bill Online GEPCO?</h3>
 <p>To check your bill online through GEPCO, enter the required information into the appropriate bill-checking service and submit the request. The available bill details should then be displayed.</p>
 
@@ -755,27 +471,25 @@
 <p>Consumers may search for the service using different phrases, including <strong>GEPCO bill online check</strong>, <strong>online bill check GEPCO</strong>, <strong>GEPCO bill check online</strong>, <strong>GEPCO Gujranwala online bill check</strong>, or <strong>bijli ka bill online check</strong>. Regardless of the search phrase, always verify that you are using the appropriate GEPCO or authorized service.</p>
 <p>Keep your reference information and previous bills available for future checks, and save your payment receipts whenever you pay a bill online.</p>
 
-        
 <div class="bg-slate-50 rounded-2xl p-6 ring-1 ring-slate-100">
   <h3 class="font-display font-bold text-navy">Related Services</h3>
   <ul class="mt-3 space-y-2 text-sm">
     <li><a class="text-primary font-semibold hover:underline" href="https://pakbillcheck.com/">→ Pak Bill Check Online</a></li>
     <li><a class="text-primary font-semibold hover:underline" href="https://pakbillcheck.com/fesco-online-bill-check">→ FESCO Online Bill Check</a></li>
     <li><a class="text-primary font-semibold hover:underline" href="https://pakbillcheck.com/gepco-online-bill-check">→ GEPCO Online Bill Check</a></li>
-    <li><a class="text-primary font-semibold hover:underline" href="https://pakbillcheck.com/Lesco-Online-Bill-Check">→ LESCO Online Bill Check</a></li>
-    <li><a class="text-primary font-semibold hover:underline" href="https://pakbillcheck.com/Mepco-Online-Bill-Check">→ MEPCO Online Bill Check</a></li>
-    <li><a class="text-primary font-semibold hover:underline" href="https://pakbillcheck.com/Pesco-Online-Bill-Check">→ PESCO Online Bill Check</a></li>
+    <li><a class="text-primary font-semibold hover:underline" href="https://pakbillcheck.com/lesco-online-bill-check">→ LESCO Online Bill Check</a></li>
+    <li><a class="text-primary font-semibold hover:underline" href="https://pakbillcheck.com/mepco-online-bill-check">→ MEPCO Online Bill Check</a></li>
+    <li><a class="text-primary font-semibold hover:underline" href="https://pakbillcheck.com/pesco-online-bill-check">→ PESCO Online Bill Check</a></li>
   </ul>
 </div>
 
-        <div class="alert alert-light border-start border-4 border-success mt-3">
-            <i class="fas fa-lightbulb text-warning"></i> <strong>Quick Tip:</strong> Your 14-digit reference number is printed on every MEPCO bill. Keep it handy for instant duplicate bill download.
-        </div>
+<div class="alert alert-light border-start border-4 border-success mt-3">
+    <i class="fas fa-lightbulb text-warning"></i> <strong>Quick Tip:</strong> Your 14-digit reference number is printed on every GEPCO bill. Keep it handy for instant duplicate bill download.
+</div>
     </div>
 </main>
 
-<!-- Footer -->
-<footer class="footer">
+<footer class="footer-custom">
     <div class="container">
         <div class="row">
             <div class="col-md-4 mb-4">
@@ -787,11 +501,10 @@
                     <a href="#" class="me-3"><i class="fab fa-whatsapp"></i></a>
                 </div>
             </div>
-
             <div class="col-md-2 mb-4">
                 <h5>Quick Links</h5>
                 <ul class="list-unstyled">
-                      <li><a href="https://pakbillcheck.com/">Home</a></li>
+                    <li><a href="https://pakbillcheck.com/">Home</a></li>
                     <li><a href="https://pakbillcheck.com/blog">Blog</a></li>
                     <li><a href="https://pakbillcheck.com/about-us">About Us</a></li>
                     <li><a href="https://pakbillcheck.com/contact-us">Contact</a></li>
@@ -800,11 +513,11 @@
             <div class="col-md-3 mb-4">
                 <h5>Supported Bills</h5>
                 <ul class="list-unstyled">
-                    <li><a href='https://pakbillcheck.com/mepco-online-bill-check'>MEPCO Online Bill</a></li>
-                    <li><a href='https://pakbillcheck.com/fesco-online-bill-check'>FESCO Online Bill</a></li>
-                    <li><a href='https://pakbillcheck.com/lesco-online-bill-check'>LESCO Online Bill</a></li>
-                    <li><a href='https://pakbillcheck.com/gepco-online-bill-check'>GEPCO Online Bill</a></li>
-                    <li><a href='https://pakbillcheck.com/pesco-online-bill-check'>PESCO Online Bill</a></li>
+                    <li><a href="https://pakbillcheck.com/mepco-online-bill-check">MEPCO Online Bill</a></li>
+                    <li><a href="https://pakbillcheck.com/fesco-online-bill-check">FESCO Online Bill</a></li>
+                    <li><a href="https://pakbillcheck.com/lesco-online-bill-check">LESCO Online Bill</a></li>
+                    <li><a href="https://pakbillcheck.com/gepco-online-bill-check">GEPCO Online Bill</a></li>
+                    <li><a href="https://pakbillcheck.com/pesco-online-bill-check">PESCO Online Bill</a></li>
                 </ul>
             </div>
             <div class="col-md-3 mb-4">
@@ -815,14 +528,13 @@
                     <li><i class="fas fa-globe me-2"></i> www.billcheck.pk</li>
                 </ul>
             </div>
-                   <div class="col-md-4 mb-4">
+            <div class="col-md-4 mb-4">
                 <h5>Legal Pages</h5>
                 <ul class="list-unstyled">
-                    <li><a href='https://pakbillcheck.com/privacy-policy'>Privacy Policy</a></li>
-                    <li><a href='https://pakbillcheck.com/disclaimer'>Disclaimer</a></li>
-                    <li><a href='https://pakbillcheck.com/terms-and-conditions'>Terms and Conditions</a></li>
-                    <li><a href='https://pakbillcheck.com/sitemap.xml'>Sitemap</a></li>
-              
+                    <li><a href="https://pakbillcheck.com/privacy-policy">Privacy Policy</a></li>
+                    <li><a href="https://pakbillcheck.com/disclaimer">Disclaimer</a></li>
+                    <li><a href="https://pakbillcheck.com/terms-and-conditions">Terms and Conditions</a></li>
+                    <li><a href="https://pakbillcheck.com/sitemap.xml">Sitemap</a></li>
                 </ul>
             </div>
         </div>
@@ -833,353 +545,143 @@
     </div>
 </footer>
 
-
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-    // CRITICAL: Prevent ANY auto-scroll on page load - page stays at TOP
-    if (window.location.hash === '') {
-        window.scrollTo(0, 0);
+(function() {
+    const referenceInput = document.getElementById('pitc-reference-number');
+    const errorMsgDiv = document.getElementById('pitc-error-message');
+    const searchFormContainer = document.getElementById('pitc-search-form-container');
+    const loadingContainer = document.getElementById('pitc-loading-container');
+    const resultContainer = document.getElementById('pitc-result-container');
+    const errorContainer = document.getElementById('pitc-error-container');
+    const billForm = document.getElementById('pitc-billForm');
+    const urTypeSelect = document.getElementById('pitc-ur-type');
+    const radioRef = document.getElementById('pitc-refRadio');
+    const radioCust = document.getElementById('pitc-custRadio');
+    const billOptions = document.querySelectorAll('.bill-option');
+    const urTypeWrapper = document.getElementById('pitc-ur-type-wrapper');
+    const progressBar = document.querySelector('#pitc-loading-container .progress-bar');
+
+    function hideError() {
+        errorMsgDiv.style.display = 'none';
+        referenceInput.classList.remove('is-invalid');
     }
-    
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function() {
-            window.scrollTo(0, 0);
-        });
-    } else {
-        window.scrollTo(0, 0);
+    function showError(msg) {
+        errorMsgDiv.textContent = msg;
+        errorMsgDiv.style.display = 'block';
+        referenceInput.classList.add('is-invalid');
     }
 
-    // ---------- MEPCO BILL TOOL SCRIPT ----------
-    (function() {
-        const referenceInput = document.getElementById('pitc-reference-number');
-        const errorMsgDiv = document.getElementById('pitc-error-message');
-        const searchFormContainer = document.getElementById('pitc-search-form-container');
-        const loadingContainer = document.getElementById('pitc-loading-container');
-        const resultContainer = document.getElementById('pitc-result-container');
-        const errorContainer = document.getElementById('pitc-error-container');
-        const billForm = document.getElementById('pitc-billForm');
-        const urTypeSelect = document.getElementById('pitc-ur-type');
-        const radioRef = document.getElementById('pitc-refRadio');
-        const radioCust = document.getElementById('pitc-custRadio');
-        const billOptions = document.querySelectorAll('.bill-option');
-        const urTypeWrapper = document.getElementById('pitc-ur-type-wrapper');
-        const progressBar = document.querySelector('#pitc-loading-container .progress-bar');
-        
-        function hideError() { errorMsgDiv.style.display = 'none'; referenceInput.classList.remove('is-invalid'); }
-        function showError(msg) { errorMsgDiv.textContent = msg; errorMsgDiv.style.display = 'block'; referenceInput.classList.add('is-invalid'); }
-        
-        function updateUIBasedOnType() {
-            const selected = document.querySelector('input[name="bill_type"]:checked').value;
-            const isUrdu = document.body.classList.contains('urdu');
-            if(selected === 'refno') {
-                referenceInput.maxLength = 14;
-                referenceInput.placeholder = isUrdu ? '14 ہندسوں کا ریفرنس نمبر (مثال: 12345678901234)' : 'Enter 14-digit reference number (e.g., 12345678901234)';
-                urTypeWrapper.style.display = 'block';
+    function updateUIBasedOnType() {
+        const selected = document.querySelector('input[name="bill_type"]:checked').value;
+        const isUrdu = document.body.classList.contains('urdu');
+        if (selected === 'refno') {
+            referenceInput.maxLength = 14;
+            referenceInput.placeholder = isUrdu ? '14 ہندسوں کا ریفرنس نمبر (مثال: 12345678901234)' : 'Enter 14-digit reference number (e.g., 12345678901234)';
+            urTypeWrapper.style.display = 'block';
+        } else {
+            referenceInput.maxLength = 10;
+            referenceInput.placeholder = isUrdu ? '10 ہندسوں کا کسٹمر آئی ڈی' : 'Enter 10-digit Customer ID';
+            urTypeWrapper.style.display = 'none';
+        }
+        hideError();
+    }
+
+    function validateInput() {
+        const val = referenceInput.value.trim();
+        const type = document.querySelector('input[name="bill_type"]:checked').value;
+        if (type === 'refno') {
+            if (!/^\d{14}$/.test(val)) { showError('Please enter a valid 14-digit reference number'); return false; }
+        } else {
+            if (!/^\d{10}$/.test(val)) { showError('Please enter a valid 10-digit Customer ID'); return false; }
+        }
+        return true;
+    }
+
+    function performFetch() {
+        if (!validateInput()) return;
+        const inputVal = referenceInput.value.trim();
+        const type = document.querySelector('input[name="bill_type"]:checked').value;
+        const area = type === 'refno' ? urTypeSelect.value : 'U';
+
+        searchFormContainer.style.display = 'none';
+        loadingContainer.style.display = 'block';
+        resultContainer.style.display = 'none';
+        errorContainer.style.display = 'none';
+
+        let progress = 0;
+        const interval = setInterval(function() {
+            progress += 8;
+            if (progress <= 90 && progressBar) progressBar.style.width = progress + '%';
+        }, 150);
+
+        setTimeout(function() {
+            clearInterval(interval);
+            if (progressBar) progressBar.style.width = '100%';
+
+            let billUrl = '';
+            if (type === 'refno') {
+                billUrl = 'https://bill.pitc.com.pk/gbill.aspx?refno=' + encodeURIComponent(inputVal) + '&type=' + area;
             } else {
-                referenceInput.maxLength = 10;
-                referenceInput.placeholder = isUrdu ? '10 ہندسوں کا کسٹمر آئی ڈی' : 'Enter 10-digit Customer ID';
-                urTypeWrapper.style.display = 'none';
+                billUrl = 'https://bill.pitc.com.pk/custbill.aspx?custid=' + encodeURIComponent(inputVal);
             }
-            hideError();
-        }
-        
-        function validateInput() {
-            const val = referenceInput.value.trim();
-            const type = document.querySelector('input[name="bill_type"]:checked').value;
-            if(type === 'refno') { if(!/^\d{14}$/.test(val)) { showError('Please enter a valid 14-digit reference number'); return false; } }
-            else { if(!/^\d{10}$/.test(val)) { showError('Please enter a valid 10-digit Customer ID'); return false; } }
-            return true;
-        }
-        
-        function performFetch() {
-            if(!validateInput()) return;
-            const inputVal = referenceInput.value.trim();
-            const type = document.querySelector('input[name="bill_type"]:checked').value;
-            const area = type === 'refno' ? urTypeSelect.value : 'U';
-            searchFormContainer.style.display = 'none';
-            loadingContainer.style.display = 'block';
-            resultContainer.style.display = 'none';
-            errorContainer.style.display = 'none';
-            let progress = 0;
-            const interval = setInterval(() => {
-                progress += 8;
-                if(progress <= 90 && progressBar) progressBar.style.width = progress+'%';
-            }, 150);
-            setTimeout(() => {
-                clearInterval(interval);
-                if(progressBar) progressBar.style.width = '100%';
-                let billUrl = '';
-                if(type === 'refno') billUrl = `https://bill.pitc.com.pk/gbill.aspx?refno=${encodeURIComponent(inputVal)}&type=${area}`;
-                else billUrl = `https://bill.pitc.com.pk/custbill.aspx?custid=${encodeURIComponent(inputVal)}`;
-                billForm.action = billUrl;
-                loadingContainer.style.display = 'none';
-                resultContainer.style.display = 'block';
-                const animDiv = document.querySelector('#pitc-result-container .success-animation');
-                if(animDiv) animDiv.style.animation = 'none';
-                setTimeout(() => { if(animDiv) animDiv.style.animation = ''; }, 10);
-            }, 1400);
-        }
-        
-        document.getElementById('pitc-bill-search-form').addEventListener('submit', (e) => { e.preventDefault(); performFetch(); });
-        document.getElementById('pitc-reset-btn').addEventListener('click', () => {
-            resultContainer.style.display = 'none'; errorContainer.style.display = 'none'; searchFormContainer.style.display = 'block';
-            referenceInput.value = ''; if(progressBar) progressBar.style.width = '0%'; hideError();
-        });
-        document.getElementById('pitc-retry-btn').addEventListener('click', () => {
-            errorContainer.style.display = 'none'; searchFormContainer.style.display = 'block'; hideError();
-        });
-        referenceInput.addEventListener('input', hideError);
-        billOptions.forEach(opt => {
-            opt.addEventListener('click', function() {
-                const radio = this.querySelector('input[type="radio"]');
-                if(radio) radio.checked = true;
-                billOptions.forEach(o => o.classList.remove('selected'));
-                this.classList.add('selected');
-                updateUIBasedOnType();
-                hideError();
-            });
-        });
-        radioRef.addEventListener('change', () => { updateUIBasedOnType(); });
-        radioCust.addEventListener('change', () => { updateUIBasedOnType(); });
-        updateUIBasedOnType();
-        
-        const langToggleBtns = document.querySelectorAll('.lang-toggle-btn');
-        function setLanguage(lang) {
-            if(lang === 'ur') document.body.classList.add('urdu'); else document.body.classList.remove('urdu');
-            langToggleBtns.forEach(btn => { if(btn.dataset.lang === lang) btn.classList.add('active'); else btn.classList.remove('active'); });
+            billForm.action = billUrl;
+
+            loadingContainer.style.display = 'none';
+            resultContainer.style.display = 'block';
+        }, 1400);
+    }
+
+    document.getElementById('pitc-bill-search-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        performFetch();
+    });
+
+    document.getElementById('pitc-reset-btn').addEventListener('click', function() {
+        resultContainer.style.display = 'none';
+        errorContainer.style.display = 'none';
+        searchFormContainer.style.display = 'block';
+        referenceInput.value = '';
+        if (progressBar) progressBar.style.width = '0%';
+        hideError();
+    });
+
+    document.getElementById('pitc-retry-btn').addEventListener('click', function() {
+        errorContainer.style.display = 'none';
+        searchFormContainer.style.display = 'block';
+        hideError();
+    });
+
+    referenceInput.addEventListener('input', hideError);
+
+    billOptions.forEach(function(opt) {
+        opt.addEventListener('click', function() {
+            const radio = this.querySelector('input[type="radio"]');
+            if (radio) radio.checked = true;
+            billOptions.forEach(function(o) { o.classList.remove('selected'); });
+            this.classList.add('selected');
             updateUIBasedOnType();
-            const allLangEn = document.querySelectorAll('.lang-en');
-            const allLangUr = document.querySelectorAll('.lang-ur');
-            if(lang === 'ur') {
-                allLangEn.forEach(el => el.style.display = 'none');
-                allLangUr.forEach(el => el.style.display = 'block');
-            } else {
-                allLangEn.forEach(el => el.style.display = 'block');
-                allLangUr.forEach(el => el.style.display = 'none');
-            }
-        }
-        langToggleBtns.forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
-        setLanguage('en');
-    })();
+        });
+    });
 
-    // Dynamic content for services
-    const contentArea = document.getElementById('dynamicContentArea');
-    const serviceCards = document.querySelectorAll('.service-card');
-    
-    const serviceContent = {
-        fesco: { title: "FESCO Online Bill Check", body: "<p><strong>Faisalabad Electric Supply Company (FESCO)</strong> provides electricity to Faisalabad, Jhang, Toba Tek Singh, Chiniot and more. To check your <a href="https://pakbillcheck.com/fesco-online-bill-check">FESCO bill</a>, simply enter your 14-digit reference number in the tool above. You can view, download, and print duplicate bill instantly.</p><div class='mt-3 p-3 bg-light rounded'><i class='fas fa-phone-alt me-2'></i> FESCO Helpline: 118</div>" },
-        mepco: { title: "MEPCO Online Bill Check", body: "<p><strong>Multan Electric Power Company (MEPCO)</strong> serves southern Punjab. Use the tool above to check your MEPCO bill by entering your 14-digit reference number. Download duplicate bill as PDF instantly.</p><p>Peak hours: 7pm-11pm (Jun-Aug) – avoid heavy usage to save money.</p>" },
-        gepco: { title: "GEPCO Online Bill Check", body: "<p><strong>Gujranwala Electric Power Company (GEPCO)</strong> covers Gujranwala, Gujrat, Sialkot. Use reference number in our bill checker to view latest bill, units consumed, due date.</p>" },
-        lesco: { title: "LESCO Online Bill Check", body: "<p><strong>Lahore Electric Supply Company (LESCO)</strong> services Lahore, Kasur, Sheikhupura. Check your LESCO bill online using 14-digit reference number.</p>" },
-        pesco: { title: "PESCO Online Bill Check", body: "<p><strong>Peshawar Electric Supply Company (PESCO)</strong> operates in Khyber Pakhtunkhwa. Use our unified bill checker with your 14-digit reference number.</p>" }
-    };
-    
-    function updateServiceContent(serviceKey) {
-        const data = serviceContent[serviceKey];
-        if(data) {
-            contentArea.innerHTML = `<h3><i class="fas fa-file-invoice me-2"></i> ${data.title}</h3>${data.body}<hr><p class="text-muted small mt-3">You can upload/edit this content section easily.</p>`;
-        }
+    radioRef.addEventListener('change', updateUIBasedOnType);
+    radioCust.addEventListener('change', updateUIBasedOnType);
+
+    const langToggleBtns = document.querySelectorAll('.lang-toggle-btn');
+    function setLanguage(lang) {
+        if (lang === 'ur') document.body.classList.add('urdu'); else document.body.classList.remove('urdu');
+        langToggleBtns.forEach(function(btn) {
+            btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+        document.querySelectorAll('.lang-en').forEach(function(el) { el.style.display = (lang === 'ur') ? 'none' : ''; });
+        document.querySelectorAll('.lang-ur').forEach(function(el) { el.style.display = (lang === 'ur') ? '' : 'none'; });
+        updateUIBasedOnType();
     }
-    
-    serviceCards.forEach(card => {
-        card.addEventListener('click', () => {
-            const service = card.getAttribute('data-service');
-            if(service && serviceContent[service]) updateServiceContent(service);
-            contentArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
+    langToggleBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() { setLanguage(btn.dataset.lang); });
     });
-    
-    // Navigation - no auto scroll on load
-    const navLinks = document.querySelectorAll('[data-page]');
-    navLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            const page = link.getAttribute('data-page');
-            if(page === 'home') {
-                contentArea.innerHTML = `<h3><i class="fas fa-home"></i> Welcome to Pakbillcheck.Com</h3><p><strong>MEPCO Online Bill Check</strong> - Enter your 14-digit reference number to view your MEPCO bill instantly. We also support FESCO, GEPCO, LESCO, and PESCO bill checks.</p><div class="alert alert-success"><strong>⚡ Tip:</strong> Always keep your 14-digit reference number handy for quick bill access.</div>`;
-                
-
-                <h2>GEPCO Online Bill Check</h2>
-<p>Checking your GEPCO electricity bill online is a convenient way to view your latest billing information without waiting for a printed copy. A GEPCO online bill check allows consumers to access important details such as the bill amount, due date, billing month, meter readings, and other applicable charges.</p>
-<p>If you have your GEPCO reference number available, you can use the online bill-checking service to retrieve your latest GEPCO bill. You can also keep a digital copy of the bill for your records when download or print options are available.</p>
-
-<h2>How to Check GEPCO Bill Online</h2>
-<p>A GEPCO bill online check is a simple way to access your <a href="https://pakbillcheck.com/lesco-online-bill-check">electricity bill</a> information. Before starting, keep a previous GEPCO bill available because you may need the reference number or other required information.</p>
-<p>Generally, you can follow these steps:</p>
-<ul>
-    <li>Open the GEPCO online bill-checking service.</li>
-    <li>Enter the required reference or billing information.</li>
-    <li>Check the information you entered for accuracy.</li>
-    <li>Submit the details to retrieve your bill.</li>
-    <li>Review your current bill information.</li>
-    <li>Download or print the bill if the option is available.</li>
-</ul>
-
-<h3>Enter Your GEPCO Bill Information</h3>
-<p>When performing an online bill check GEPCO, enter the required information exactly as it appears on your previous electricity bill.</p>
-<p>Make sure that your reference number is entered correctly. An incorrect digit or missing information may prevent the correct GEPCO bill from appearing.</p>
-
-<h3>View Your GEPCO Online Bill</h3>
-<p>After submitting the required information, your GEPCO online bill should appear if the details are correct and the bill is available in the system.</p>
-<p>Depending on the available <a href="https://pakbillcheck.com/mepco-online-bill-check">billing information</a>, you may be able to see:</p>
-<ul>
-    <li>Consumer information</li>
-    <li>Reference number</li>
-    <li>Billing month</li>
-    <li>Meter number</li>
-    <li>Previous meter reading</li>
-    <li>Current meter reading</li>
-    <li>Units consumed</li>
-    <li>Current bill amount</li>
-    <li>Due date</li>
-    <li>Taxes and other charges</li>
-    <li>Previous billing information</li>
-</ul>
-<p>Review the bill carefully, especially the total amount payable and the due date.</p>
-
-<h2>GEPCO Bill Online Check in Pakistan</h2>
-<p>A GEPCO bill online check provides a convenient way for electricity consumers in GEPCO's service area to access their billing information through the internet.</p>
-<p>Instead of relying only on a printed electricity bill, consumers can use the online service to check available billing details and keep a digital record for future reference.</p>
-<p>This is particularly useful when a paper bill has not been received, has been misplaced, or is needed while away from home.</p>
-
-<h2>GEPCO Duplicate Bill Online Check</h2>
-<p>A GEPCO duplicate bill can be useful when you have lost your original electricity bill or need another copy for your records.</p>
-<p>To perform a GEPCO duplicate bill online check, use the required billing information associated with your electricity connection. Once the bill is displayed, you may be able to download or print a copy if the online service provides those options.</p>
-
-<h3>Why Do You Need a GEPCO Duplicate Bill?</h3>
-<p>There are several reasons you may need a duplicate bill:</p>
-<ul>
-    <li>The original bill was misplaced</li>
-    <li>You did not receive the printed bill</li>
-    <li>You need a copy for your records</li>
-    <li>You want to review an earlier bill</li>
-    <li>You need to confirm the bill amount or due date</li>
-</ul>
-<p>Always check the information on the duplicate copy before using it for payment or record-keeping.</p>
-
-<h2>GEPCO Online Bill Check Gujranwala</h2>
-<p>GEPCO serves electricity consumers in the Gujranwala region and surrounding areas. If your <a href="https://pakbillcheck.com/pesco-online-bill-check">electricity connection</a> falls under GEPCO, you can use the appropriate online service to access your available GEPCO bill information.</p>
-<p>A GEPCO bill online check Gujranwala can help consumers review billing details without depending entirely on a physical copy of the electricity bill.</p>
-<p>If you are unsure whether your electricity connection falls within GEPCO's service area, verify the distribution company information on your previous electricity bill.</p>
-
-<h2>What Information Is Shown on a GEPCO Bill?</h2>
-<p>A GEPCO bill contains information about your electricity connection, consumption, and charges. Reviewing this information can help you understand your monthly electricity expenses.</p>
-<p>A typical bill may include:</p>
-<ul>
-    <li>Reference number</li>
-    <li>Consumer name and information</li>
-    <li>Billing month</li>
-    <li>Meter information</li>
-    <li>Previous meter reading</li>
-    <li>Current meter reading</li>
-    <li>Units consumed</li>
-    <li>Current bill amount</li>
-    <li>Due date</li>
-    <li>Taxes and applicable charges</li>
-    <li>Payment information</li>
-    <li>Billing history where available</li>
-</ul>
-<p>The exact information shown can vary depending on the bill and the online service being used.</p>
-
-<h3>Check Your GEPCO Bill Amount and Due Date</h3>
-<p>The bill amount shows the amount payable for the relevant billing period, while the due date indicates when the payment is expected.</p>
-<p>Checking these details through an online bill check can help you keep track of your electricity expenses and avoid overlooking the payment deadline.</p>
-
-<h2>How to Pay GEPCO Bill Online</h2>
-<p>After checking your GEPCO online bill, you may want to pay it through an available online payment method.</p>
-<p>The payment options available to you can depend on your bank, mobile payment service, or other authorized payment provider.</p>
-<p>Before making a payment, carefully check:</p>
-<ul>
-    <li>Consumer or reference information</li>
-    <li>Bill amount</li>
-    <li>Due date</li>
-    <li>Payment account details</li>
-    <li>Transaction information</li>
-</ul>
-<p>After completing the payment, keep the transaction receipt or confirmation for your records.</p>
-
-<h2>How to Get GEPCO Bill Online</h2>
-<p>If you need a copy of your current electricity bill, you can use the available GEPCO online bill service and provide the required billing information.</p>
-<p>Once the bill is retrieved, you may be able to view it online and, where supported, download or print a copy.</p>
-<p>Keeping a digital copy of your GEPCO bill online can make it easier to access your billing information later.</p>
-
-<h2>What to Do If Your GEPCO Bill Is Not Showing Online</h2>
-<p>Sometimes your GEPCO bill may not appear after you submit the required information. This can happen for several reasons.</p>
-
-<h3>Check Your Reference Number</h3>
-<p>Review the reference number and compare it with a previous GEPCO bill. Make sure every digit has been entered correctly.</p>
-
-<h3>Check Whether the Latest Bill Is Available</h3>
-<p>If the latest billing cycle has recently been generated, the bill may not yet be available through the online system. Try checking again later.</p>
-
-<h3>Check Your Internet Connection</h3>
-<p>A weak or unstable internet connection can prevent the bill page from loading correctly. Refresh the page or try again with a stable connection.</p>
-
-<h3>Try Again Later</h3>
-<p>Temporary technical problems can sometimes affect online bill services. If your information is correct but the bill is still unavailable, try again after some time.</p>
-<p>If the problem continues, contact GEPCO through an appropriate official support channel.</p>
-
-<h2>Benefits of Checking Your GEPCO Bill Online</h2>
-<p>Using an online bill-checking service can make electricity bill management easier and more convenient.</p>
-
-<h3>Quick Access to Your Bill</h3>
-<p>You can access available billing information without waiting for a physical copy.</p>
-
-<h3>Check Your Due Date</h3>
-<p>Online access allows you to review the bill's due date and payable amount before making a payment.</p>
-
-<h3>Keep a Digital Copy</h3>
-<p>If downloading is supported, you can save a copy of your bill on your phone or computer.</p>
-
-<h3>Review Your Electricity Usage</h3>
-<p>Comparing billing information from different periods can help you understand changes in your electricity consumption.</p>
-
-<h3>Replace a Lost Bill</h3>
-<p>If your printed bill is lost or unavailable, an online service may provide another way to access your billing information.</p>
-
-<h2>Frequently Asked Questions About GEPCO Online Bill Check</h2>
-
-<h3>How to Check GEPCO Bill Online?</h3>
-<p>To check your GEPCO bill online, open the relevant GEPCO bill-checking service and enter the required reference or billing information. Submit the details to retrieve your available bill, then review the amount, due date, and other billing information.</p>
-
-<h3>How to Pay GEPCO Bill Online?</h3>
-<p>You can pay your GEPCO bill using an available online payment method provided by your bank, mobile payment service, or other authorized payment provider. Before confirming the transaction, verify the bill amount and account information and keep the payment confirmation.</p>
-
-<h3>How to Get GEPCO Bill Online?</h3>
-<p>To get your GEPCO bill online, enter the required billing information into the appropriate online bill-checking service. Once the bill is displayed, you may be able to save, download, or print a copy if those options are available.</p>
-
-<h3>How to Check Electricity Bill Online GEPCO?</h3>
-<p>To check your electricity bill online through GEPCO, provide the required reference or consumer information on the relevant online service. After submitting the details, you can review the available electricity billing information.</p>
-
-<h3>How to Check Online GEPCO Bill?</h3>
-<p>You can check your online GEPCO bill by entering the required information associated with your electricity connection. Make sure the details are accurate before submitting the request so the correct bill can be retrieved.</p>
-
-<h2>Final Thoughts</h2>
-<p>A GEPCO online bill check provides a convenient way to access your electricity billing information without relying solely on a printed copy. You can review your bill amount, due date, consumption details, and other available information online.</p>
-<p>Keeping your reference number and previous GEPCO bills available can make future bill checks easier. If you experience an issue with your bill or payment status, verify your information first and use an appropriate official GEPCO support channel when further assistance is required.</p>
-            } else if(page === 'services') {
-                contentArea.innerHTML = `<h3><i class="fas fa-concierge-bell"></i> Our Services</h3><p>Free online bill checking for: FESCO, MEPCO, GEPCO, LESCO, PESCO. Enter your 14-digit reference number to get started.</p>`;
-            } else if(page === 'about') {
-                contentArea.innerHTML = `<h3><i class="fas fa-info-circle"></i> About Us</h3><p>BillCheck.PK helps consumers check MEPCO online bill and other electricity bills using their 14-digit reference number.</p>`;
-            } else if(page === 'contact') {
-                contentArea.innerHTML = `<h3><i class="fas fa-envelope"></i> Contact Us</h3><p>Email: support@billcheck.pk<br>For MEPCO bill check issues, ensure your 14-digit reference number is correct.</p>`;
-            } else if(page === 'privacy') {
-                contentArea.innerHTML = `<h3>Privacy Policy</h3><p>We do not store any bill data. Your 14-digit reference number is used only for live bill check.</p>`;
-            } else if(page === 'terms') {
-                contentArea.innerHTML = `<h3>Terms & Conditions</h3><p>This MEPCO online bill check tool is for informational purposes only.</p>`;
-            }
-            contentArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-    });
-    
-    // Set default home content without scrolling
-    setTimeout(function() {
-        const homeLink = document.querySelector('[data-page="home"]');
-        if (homeLink) {
-            contentArea.innerHTML = `<h3><i class="fas fa-home"></i> Welcome to Pakbillcheck.Com</h3><p><strong>MEPCO Online Bill Check</strong> - Enter your 14-digit reference number to view your MEPCO bill instantly. We also support FESCO, GEPCO, LESCO, and PESCO bill checks.</p><div class="alert alert-success"><strong>⚡ Tip:</strong> Always keep your 14-digit reference number handy for quick bill access.</div>`;
-        }
-    }, 50);
+    setLanguage('en');
+})();
 </script>
 </body>
 </html>
